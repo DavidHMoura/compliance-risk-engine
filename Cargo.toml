@@ -1,0 +1,31 @@
+[package]
+name = "compliance-engine-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Venture-grade background engine for automated compliance monitoring"
+
+[dependencies]
+# Async Runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Database (PostgreSQL with Compile-Time checking)
+sqlx = { version = "0.8", features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono"] }
+
+# Data Types
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Environment Variables
+dotenvy = "0.15"
+
+# Logging and Tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Headless Scraper
+headless_chrome = { version = "1.0", features = ["rustls"] }
+anyhow = "1.0" # Error handling
